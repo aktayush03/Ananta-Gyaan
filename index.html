@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ananta Gyaan - Mahabharata Shlok Motivation</title>
+  <style>
+    /* Full-screen background */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      width: 100vw;
+      background: url('WhatsApp Image 2025-09-06 at 18.13.10_d4135163.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    /* Dark overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0,0,0,0.55);
+      z-index: 0;
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(0,0,0,0.35);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      max-width: 1000px;
+      width: 95%;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Header / Logo */
+    .logo {
+      width: 800px;
+      height:145px;
+      margin-top:5px;
+      margin-bottom: 5px;
+      
+    }
+
+    h1 {
+      font-size: 5rem;
+      margin-top:0px;
+      margin-bottom: 2px;
+      color: #ffd700;
+      font-family: Georgia, serif;
+    }
+
+    h2 {
+      font-size:2.5rem; 
+      margin-bottom: 25px;
+      color: #ffcc70;
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    /* Shlok text styles */
+    .sanskrit {
+      font-size: 2.8rem;
+      color: #ffd700;
+      font-family: "Noto Serif Devanagari", serif;
+      margin: 15px 0;
+    }
+
+    .hindi {
+      font-size: 2.4rem;
+      color: #ffb347;
+      font-style: italic;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      margin: 10px 0;
+    }
+
+    .english {
+      font-size: 2.4rem;
+      color: #ffffff;
+      font-family: "Segoe UI", sans-serif;
+      margin: 10px 0;
+    }
+
+    /* Button styling */
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ffd700;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: #ffb347;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #ddd;
+      font-style: italic;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <!-- Logo -->
+    <img src="timti.jpg" alt="Ananta Gyaan Logo" class="logo">
+
+    <!-- Title & Subtitle -->
+    <h1>✨ Ananta Gyaan ✨</h1>
+    <h2>Mahabharata Shlok Motivation</h2>
+
+    <!-- Shlok Display -->
+    <div id="shlok-box">
+      <p class="sanskrit">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</p>
+      <p class="hindi">तुम्हारा अधिकार केवल कर्म करने में है, फल में कभी नहीं।</p>
+      <p class="english">You have the right to perform your duty, but never to its results.</p>
+    </div>
+
+    <!-- Button -->
+    <button onclick="generateShlok()">Next Shlok ✨</button>
+
+    <!-- Footer -->
+    <div class="footer">🔱 Powered by AKT.Ayush</div>
+  </div>
+
+  <!-- Shloks JS -->
+  <script>
+    const shloks = [
+      {
+        sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।",
+        hindi: "तुम्हारा अधिकार केवल कर्म करने में है, फल में कभी नहीं।",
+        english: "You have the right to perform your duty, but never to its results."
+      },
+      {
+        sanskrit: "योगः कर्मसु कौशलम् ।",
+        hindi: "योग का अर्थ है कर्म में कुशलता।",
+        english: "Yoga is excellence in action."
+      },
+      {
+        sanskrit: "अहिंसा परमो धर्मः ।",
+        hindi: "अहिंसा ही परम धर्म है।",
+        english: "Non-violence is the highest duty."
+      },
+      {
+        sanskrit: "धर्मो रक्षति रक्षितः ।",
+        hindi: "धर्म की रक्षा करने से धर्म हमारी रक्षा करता है।",
+        english: "Dharma protects those who protect it."
+      },
+      {
+        sanskrit: "सत्यं एव जयते ।",
+        hindi: "सत्य की ही हमेशा विजय होती है।",
+        english: "Truth alone triumphs."
+      },
+      {
+        sanskrit: "लोकेस्मिन् द्विविधा निष्ठा ।",
+        hindi: "इस लोक में दो प्रकार की निष्ठा है।",
+        english: "In this world, there are two paths of discipline."
+      },
+      {
+        sanskrit: "संयम एव महावीर्यम् ।",
+        hindi: "संयम ही महान वीरता है।",
+        english: "Self-control is the true strength."
+      },
+      {
+        sanskrit: "धैर्यं सर्वार्थसाधनम् ।",
+        hindi: "धैर्य सभी कार्यों की सिद्धि का साधन है।",
+        english: "Patience accomplishes everything."
+      },
+      {
+        sanskrit: "दानं धर्मस्य लक्षणम् ।",
+        hindi: "दान करना धर्म का लक्षण है।",
+        english: "Charity is the mark of righteousness."
+      },
+      {
+        sanskrit: "ज्ञानं परमं बलम् ।",
+        hindi: "ज्ञान ही परम बल है।",
+        english: "Knowledge is the supreme power."
+      },
+    {
+        sanskrit: "उद्योगिनं पुरुषसिंहमुपैति लक्ष्मीः ।",
+        hindi: "उद्योगी पुरुषसिंह के पास ही लक्ष्मी आती है।",
+        english: "Fortune approaches the industrious lion-like man."
+      },
+      {
+        sanskrit: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज ।",
+        hindi: "सब धर्मों को त्यागकर केवल मेरी शरण में आओ।",
+        english: "Abandon all duties and surrender unto Me alone."
+      },
+      {
+        sanskrit: "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।",
+        hindi: "आत्मा को न शस्त्र काट सकते हैं, न अग्नि जला सकती है।",
+        english: "The soul can neither be cut by weapons nor burned by fire."
+      },
+      {
+        sanskrit: "अविनाशी तु तद्विद्धि येन सर्वमिदं ततम् ।",
+        hindi: "जो सम्पूर्ण जगत में व्याप्त है, उसे अविनाशी जानो।",
+        english: "Know that which pervades all as indestructible."
+      },
+      {
+        sanskrit: "हतो वा प्राप्स्यसि स्वर्गं जित्वा वा भोक्ष्यसे महीम् ।",
+        hindi: "यदि युद्ध में मारे गए तो स्वर्ग मिलेगा, और जीतोगे तो पृथ्वी का राज्य।",
+        english: "If slain, you attain heaven; if victorious, you enjoy the earth."
+      },
+      {
+        sanskrit: "शरीरमाद्यं खलु धर्मसाधनम् ।",
+        hindi: "शरीर ही सभी धर्मों के पालन का साधन है।",
+        english: "The body is indeed the primary instrument for dharma."
+      },
+      {
+        sanskrit: "सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत ।",
+        hindi: "हर व्यक्ति की श्रद्धा उसके स्वभाव के अनुरूप होती है।",
+        english: "Each person’s faith conforms to their nature."
+      },
+      {
+        sanskrit: "न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृत् ।",
+        hindi: "कोई भी क्षणभर भी बिना कर्म किए नहीं रह सकता।",
+        english: "No one can remain actionless even for a moment."
+      },
+      {
+        sanskrit: "मनःप्रसादः सौम्यत्वं मौनमात्मविनिग्रहः ।",
+        hindi: "मन की प्रसन्नता, सौम्यता, मौन और आत्मनियंत्रण तप है।",
+        english: "Serenity, gentleness, silence, and self-control are austerity of the mind."
+      },
+      {
+        sanskrit: "संगं त्यक्त्वा फलानि च कर्मण्येवाधिकारिणः ।",
+        hindi: "आसक्ति और फल त्यागकर केवल कर्म करने वाले ही श्रेष्ठ हैं।",
+        english: "Those who renounce attachment and fruits, yet act, are superior."
+      },
+      {
+        sanskrit: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।",
+        hindi: "हे भारत! जब-जब धर्म की हानि होती है।",
+        english: "Whenever righteousness declines, O Bharata."
+      },
+      {
+        sanskrit: "तदा आत्मानं सृजाम्यहम् ।",
+        hindi: "तब मैं स्वयं प्रकट होता हूँ।",
+        english: "At that time, I manifest Myself."
+      },
+      {
+        sanskrit: "परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।",
+        hindi: "साधुओं की रक्षा और दुष्टों के विनाश के लिए।",
+        english: "To protect the good and destroy the wicked."
+      },
+      {
+        sanskrit: "धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ।",
+        hindi: "धर्म की स्थापना के लिए मैं युग-युग में आता हूँ।",
+        english: "For the establishment of dharma, I appear in every age."
+      },
+      {
+        sanskrit: "न हि कल्याणकृत्कश्चिद् दुर्गतिं तात गच्छति ।",
+        hindi: "कल्याण करने वाला कभी दुर्गत को प्राप्त नहीं होता।",
+        english: "One who does good never comes to grief."
+      },
+      {
+        sanskrit: "नाहं प्रकाशः सर्वस्य योगमायासमावृतः ।",
+        hindi: "योगमाया से आच्छादित होने के कारण मैं सबको प्रकट नहीं होता।",
+        english: "I am not manifest to all, being veiled by My yogamaya."
+      },
+      {
+        sanskrit: "इन्द्रियाणि पराण्याहुः ।",
+        hindi: "इंद्रियां शरीर से श्रेष्ठ कही गई हैं।",
+        english: "The senses are said to be superior to the body."
+      },
+      {
+        sanskrit: "मनसस्तु परा बुद्धिः ।",
+        hindi: "मन से बुद्धि श्रेष्ठ है।",
+        english: "The intellect is higher than the mind."
+      },
+      {
+        sanskrit: "यो मां पश्यति सर्वत्र सर्वं च मयि पश्यति ।",
+        hindi: "जो मुझे सबमें और सबको मुझमें देखता है।",
+        english: "He who sees Me everywhere and everything in Me."
+      },
+      {
+        sanskrit: "स योगी मयि वर्तते ।",
+        hindi: "वह योगी सदा मुझमें रहता है।",
+        english: "Such a yogi always dwells in Me."
+      },
+      {
+        sanskrit: "अन्यच्चैवमविद्यायामन्तरेव यथान्धधिः ।",
+        hindi: "अविद्या में रहने वाला अंध व्यक्ति के समान है।",
+        english: "One dwelling in ignorance is like the blind."
+      },
+      {
+        sanskrit: "कर्मणैव हि संसिद्धिमास्थिता जनकादयः ।",
+        hindi: "जनक आदि राजाओं ने भी कर्म द्वारा ही सिद्धि प्राप्त की।",
+        english: "Even kings like Janaka attained perfection through action."
+      },
+      {
+        sanskrit: "प्रसादे सर्वदुःखानां हानिरस्योपजायते ।",
+        hindi: "मन की प्रसन्नता से सभी दुःख समाप्त हो जाते हैं।",
+        english: "From tranquility of mind, all sorrows are destroyed."
+      },
+      {
+        sanskrit: "अमानित्वमदम्भित्वमहिंसा क्षान्तिरार्जवम् ।",
+        hindi: "अहंकारहीनता, दंभहीनता, अहिंसा, क्षमा और सरलता।",
+        english: "Humility, non-pretentiousness, non-violence, forgiveness, and simplicity."
+      },
+      {
+        sanskrit: "आचार्योपासनं शौचं स्थैर्यमात्मविनिग्रहः ।",
+        hindi: "आचार्य की सेवा, शौच, धैर्य और आत्मसंयम।",
+        english: "Service of the teacher, cleanliness, steadiness, and self-control."
+      },
+      {
+        sanskrit: "ममैवांशो जीवलोके जीवभूतः सनातनः ।",
+        hindi: "यह जीवात्मा मेरा ही सनातन अंश है।",
+        english: "The eternal living entity is My own fragment."
+      },
+      {
+        sanskrit: "उद्भवत्यन्यद्भवत्येव तस्मात्सर्वं प्रवर्तते ।",
+        hindi: "मेरे से सब उत्पन्न होता है, और मुझमें ही विलीन होता है।",
+        english: "From Me everything emanates, and into Me everything merges."
+      },
+      {
+        sanskrit: "न त्वेवाहं जातु नासं न त्वं नेमे जनाधिपाः ।",
+        hindi: "न मैं कभी न था, न तुम, न ये राजा।",
+        english: "Never was there a time when I did not exist, nor you, nor these kings."
+      },
+      {
+        sanskrit: "न चैव न भविष्यामः सर्वे वयमतः परम् ।",
+        hindi: "और भविष्य में भी हम सब नहीं होंगे, ऐसा नहीं है।",
+        english: "Nor shall we cease to exist in the future."
+      },
+      {
+        sanskrit: "मृत्युः सर्वहरश्चाहम् ।",
+        hindi: "मैं सबका सर्वनाश करने वाला मृत्यु हूँ।",
+        english: "I am death, the destroyer of all."
+      },
+      {
+        sanskrit: "उद्धरेदात्मनाऽत्मानं नात्मानमवसादयेत् ।",
+        hindi: "मनुष्य को स्वयं अपने को ऊपर उठाना चाहिए, स्वयं को गिराना नहीं चाहिए।",
+        english: "One must elevate, not degrade, oneself with the mind."
+      },
+      {
+        sanskrit: "व्यासेन ग्रथितं पुराणमधितं चानुकीर्तितम् ।",
+        hindi: "व्यास द्वारा रचित पुराण पढ़ने और सुनने योग्य हैं।",
+        english: "The Puranas composed by Vyasa are worth studying and reciting."
+      },
+      {
+        sanskrit: "तस्मादसक्तः सततं कार्यं कर्म समाचर ।",
+        hindi: "इसलिए आसक्ति छोड़कर सदा कर्तव्य कर्म करो।",
+        english: "Therefore, without attachment, perform your duty constantly."
+      },
+      {
+        sanskrit: "श्रद्धावान् लभते ज्ञानम् ।",
+        hindi: "श्रद्धावान व्यक्ति को ही ज्ञान की प्राप्ति होती है।",
+        english: "A person with faith attains true knowledge."
+      },
+      {
+        sanskrit: "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ ।",
+        hindi: "सुख-दुःख, लाभ-हानि और जय-पराजय को समान समझो।",
+        english: "Consider pleasure and pain, gain and loss, victory and defeat alike."
+      },
+      {
+        sanskrit: "नास्ति बुद्धिरयुक्तस्य न चायुक्तस्य भावना ।",
+        hindi: "अयुक्त व्यक्ति को न बुद्धि मिलती है, न ध्यान।",
+        english: "The undisciplined cannot have wisdom or meditation."
+      },
+      {
+        sanskrit: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते ।",
+        hindi: "इस संसार में ज्ञान के समान पवित्र कुछ भी नहीं है।",
+        english: "There is nothing as purifying as true knowledge."
+      },
+      {
+        sanskrit: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते ।",
+        hindi: "जो अनन्य भाव से मेरी उपासना करते हैं, मैं उनकी रक्षा करता हूँ।",
+        english: "Those who worship Me with devotion, I preserve what they have and provide what they lack."
+      },
+      {
+        sanskrit: "नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः ।",
+        hindi: "नियत कर्म करो, क्योंकि कर्म करना अकर्म से श्रेष्ठ है।",
+        english: "Perform your prescribed duty, for action is superior to inaction."
+      },
+      {
+        sanskrit: "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् ।",
+        hindi: "अपने धर्म का पालन दोषयुक्त होने पर भी उत्तम है।",
+        english: "One’s own duty, though imperfect, is better than another’s duty well performed."
+      },
+      {
+        sanskrit: "कर्मजं बुद्धियुक्ता हि फलं त्यक्त्वा मनीषिणः ।",
+        hindi: "बुद्धियुक्त व्यक्ति कर्मफल त्याग कर मुक्ति पाता है।",
+        english: "The wise renounce the fruits of action and attain peace."
+      },
+      {
+        sanskrit: "उद्यमेन हि सिद्ध्यन्ति कार्याणि न मनोरथैः ।",
+        hindi: "कार्य केवल परिश्रम से सिद्ध होते हैं, केवल इच्छा से नहीं।",
+        english: "Success is achieved through effort, not mere wishes."
+      },
+      {
+        sanskrit: "न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृत् ।",
+        hindi: "कोई भी मनुष्य क्षणभर भी बिना कर्म किए नहीं रह सकता।",
+        english: "No one can remain without action even for a moment."
+      },
+      {
+        sanskrit: "मुक्तसंन्गोऽनहंवादी धृत्युत्साहसमन्वितः ।",
+        hindi: "जो आसक्ति और अहंकार से मुक्त है, वह दृढ़ और उत्साही रहता है।",
+        english: "One who is free from attachment and ego remains steady and enthusiastic."
+      },
+      {
+        sanskrit: "समः शत्रौ च मित्रे च तथा मानापमानयोः ।",
+        hindi: "जो शत्रु-मित्र और मान-अपमान में समान रहता है।",
+        english: "One who is equal in enemy and friend, in honor and dishonor."
+      },
+      {
+        sanskrit: "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु ।",
+        hindi: "जो भोजन, व्यवहार और कर्मों में संयमित है, वही सफल होता है।",
+        english: "Success comes to one who is balanced in eating, recreation, and work."
+      },
+      {
+        sanskrit: "न ह्यस्ति पृथिव्यां वा दिवि देवेषु वा पुनः ।",
+        hindi: "न पृथ्वी पर और न ही स्वर्ग में कोई ऐसा है जो कर्म से रहित हो।",
+        english: "Neither on earth nor among the gods exists anyone free from action."
+      },
+      {
+        sanskrit: "ज्ञानविज्ञानतृप्तात्मा कूटस्थो विजितेन्द्रियः ।",
+        hindi: "जो ज्ञान और विज्ञान से तृप्त है, वह स्थिर और इंद्रियों पर विजयी होता है।",
+        english: "The one satisfied in knowledge and wisdom is steady and self-controlled."
+      },
+      {
+        sanskrit: "आत्मौपम्येन सर्वत्र समं पश्यति योऽर्जुन ।",
+        hindi: "जो स्वयं को सबमें समान देखता है, वही सच्चा ज्ञानी है।",
+        english: "He who sees all beings as equal to himself is truly wise."
+      },
+      {
+        sanskrit: "विवेकयुक्तो विरजो विजयी भव भारत ।",
+        hindi: "विवेकयुक्त और रजोगुण से रहित होकर विजय प्राप्त करो।",
+        english: "With wisdom and free from passion, attain victory, O Bharata."
+      },
+      {
+  sanskrit: "उद्धरेदात्मनाऽत्मानं नात्मानमवसादयेत् ।",
+  hindi: "मनुष्य को स्वयं अपने को ऊपर उठाना चाहिए, स्वयं को गिराना नहीं चाहिए।",
+  english: "One must elevate, not degrade, oneself with the mind."
+},
+{
+  sanskrit: "श्रद्धावान् लभते ज्ञानम् ।",
+  hindi: "श्रद्धावान व्यक्ति को ही ज्ञान की प्राप्ति होती है।",
+  english: "A person with faith attains true knowledge."
+},
+{
+  sanskrit: "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ ।",
+  hindi: "सुख-दुःख, लाभ-हानि और जय-पराजय को समान समझो।",
+  english: "Consider pleasure and pain, gain and loss, victory and defeat alike."
+},
+{
+  sanskrit: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते ।",
+  hindi: "इस संसार में ज्ञान के समान पवित्र कुछ भी नहीं है।",
+  english: "There is nothing as purifying as true knowledge."
+},
+{
+  sanskrit: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते ।",
+  hindi: "जो अनन्य भाव से मेरी उपासना करते हैं, मैं उनकी रक्षा करता हूँ।",
+  english: "Those who worship Me with devotion, I preserve what they have and provide what they lack."
+},
+{
+  sanskrit: "नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः ।",
+  hindi: "नियत कर्म करो, क्योंकि कर्म करना अकर्म से श्रेष्ठ है।",
+  english: "Perform your prescribed duty, for action is superior to inaction."
+},
+{
+  sanskrit: "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् ।",
+  hindi: "अपने धर्म का पालन दोषयुक्त होने पर भी उत्तम है।",
+  english: "One’s own duty, though imperfect, is better than another’s duty well performed."
+},
+{
+  sanskrit: "कर्मजं बुद्धियुक्ता हि फलं त्यक्त्वा मनीषिणः ।",
+  hindi: "बुद्धियुक्त व्यक्ति कर्मफल त्याग कर मुक्ति पाता है।",
+  english: "The wise renounce the fruits of action and attain peace."
+},
+{
+  sanskrit: "उद्यमेन हि सिद्ध्यन्ति कार्याणि न मनोरथैः ।",
+  hindi: "कार्य केवल परिश्रम से सिद्ध होते हैं, केवल इच्छा से नहीं।",
+  english: "Success is achieved through effort, not mere wishes."
+},
+{
+  sanskrit: "न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृत् ।",
+  hindi: "कोई भी मनुष्य क्षणभर भी बिना कर्म किए नहीं रह सकता।",
+  english: "No one can remain without action even for a moment."
+},
+{
+  sanskrit: "मुक्तसंन्गोऽनहंवादी धृत्युत्साहसमन्वितः ।",
+  hindi: "जो आसक्ति और अहंकार से मुक्त है, वह दृढ़ और उत्साही रहता है।",
+  english: "One who is free from attachment and ego remains steady and enthusiastic."
+},
+{
+  sanskrit: "समः शत्रौ च मित्रे च तथा मानापमानयोः ।",
+  hindi: "जो शत्रु-मित्र और मान-अपमान में समान रहता है।",
+  english: "One who is equal in enemy and friend, in honor and dishonor."
+},
+{
+  sanskrit: "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु ।",
+  hindi: "जो भोजन, व्यवहार और कर्मों में संयमित है, वही सफल होता है।",
+  english: "Success comes to one who is balanced in eating, recreation, and work."
+},
+{
+  sanskrit: "ज्ञानविज्ञानतृप्तात्मा कूटस्थो विजितेन्द्रियः ।",
+  hindi: "जो ज्ञान और विज्ञान से तृप्त है, वह स्थिर और इंद्रियों पर विजयी होता है।",
+  english: "The one satisfied in knowledge and wisdom is steady and self-controlled."
+},
+{
+  sanskrit: "आत्मौपम्येन सर्वत्र समं पश्यति योऽर्जुन ।",
+  hindi: "जो स्वयं को सबमें समान देखता है, वही सच्चा ज्ञानी है।",
+  english: "He who sees all beings as equal to himself is truly wise."
+},
+{
+  sanskrit: "विवेकयुक्तो विरजो विजयी भव भारत ।",
+  hindi: "विवेकयुक्त और रजोगुण से रहित होकर विजय प्राप्त करो।",
+  english: "With wisdom and free from passion, attain victory, O Bharata."
+},
+{
+  sanskrit: "उद्योगिनं पुरुषसिंहमुपैति लक्ष्मीः ।",
+  hindi: "उद्योगी पुरुषसिंह के पास ही लक्ष्मी आती है।",
+  english: "Fortune approaches the industrious lion-like man."
+},
+{
+  sanskrit: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज ।",
+  hindi: "सब धर्मों को त्यागकर केवल मेरी शरण में आओ।",
+  english: "Abandon all duties and surrender unto Me alone."
+},
+{
+  sanskrit: "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।",
+  hindi: "आत्मा को न शस्त्र काट सकते हैं, न अग्नि जला सकती है।",
+  english: "The soul can neither be cut by weapons nor burned by fire."
+},
+{
+  sanskrit: "अविनाशी तु तद्विद्धि येन सर्वमिदं ततम् ।",
+  hindi: "जो सम्पूर्ण जगत में व्याप्त है, उसे अविनाशी जानो।",
+  english: "Know that which pervades all as indestructible."
+},
+{
+  sanskrit: "हतो वा प्राप्स्यसि स्वर्गं जित्वा वा भोक्ष्यसे महीम् ।",
+  hindi: "यदि युद्ध में मारे गए तो स्वर्ग मिलेगा, और जीतोगे तो पृथ्वी का राज्य।",
+  english: "If slain, you attain heaven; if victorious, you enjoy the earth."
+},
+{
+  sanskrit: "सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत ।",
+  hindi: "हर व्यक्ति की श्रद्धा उसके स्वभाव के अनुरूप होती है।",
+  english: "Each person’s faith conforms to their nature."
+},
+{
+  sanskrit: "मनःप्रसादः सौम्यत्वं मौनमात्मविनिग्रहः ।",
+  hindi: "मन की प्रसन्नता, सौम्यता, मौन और आत्मनियंत्रण तप है।",
+  english: "Serenity, gentleness, silence, and self-control are austerity of the mind."
+},
+{
+  sanskrit: "संगं त्यक्त्वा फलानि च कर्मण्येवाधिकारिणः ।",
+  hindi: "आसक्ति और फल त्यागकर केवल कर्म करने वाले ही श्रेष्ठ हैं।",
+  english: "Those who renounce attachment and fruits, yet act, are superior."
+},
+{
+  sanskrit: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।",
+  hindi: "हे भारत! जब-जब धर्म की हानि होती है।",
+  english: "Whenever righteousness declines, O Bharata."
+},
+{
+  sanskrit: "तदा आत्मानं सृजाम्यहम् ।",
+  hindi: "तब मैं स्वयं प्रकट होता हूँ।",
+  english: "At that time, I manifest Myself."
+},
+{
+  sanskrit: "परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।",
+  hindi: "साधुओं की रक्षा और दुष्टों के विनाश के लिए।",
+  english: "To protect the good and destroy the wicked."
+},
+{
+  sanskrit: "धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ।",
+  hindi: "धर्म की स्थापना के लिए मैं युग-युग में आता हूँ।",
+  english: "For the establishment of dharma, I appear in every age."
+},
+{
+  sanskrit: "न हि कल्याणकृत्कश्चिद् दुर्गतिं तात गच्छति ।",
+  hindi: "कल्याण करने वाला कभी दुर्गत को प्राप्त नहीं होता।",
+  english: "One who does good never comes to grief."
+},
+{
+  sanskrit: "न अहं प्रकाशः सर्वस्य योगमायासमावृतः ।",
+  hindi: "योगमाया से आच्छादित होने के कारण मैं सबको प्रकट नहीं होता।",
+  english: "I am not manifest to all, being veiled by My yogamaya."
+},
+{
+  sanskrit: "इन्द्रियाणि पराण्याहुः ।",
+  hindi: "इंद्रियां शरीर से श्रेष्ठ कही गई हैं।",
+  english: "The senses are said to be superior to the body."
+},
+{
+  sanskrit: "मनसस्तु परा बुद्धिः ।",
+  hindi: "मन से बुद्धि श्रेष्ठ है।",
+  english: "The intellect is higher than the mind."
+},
+{
+  sanskrit: "यो मां पश्यति सर्वत्र सर्वं च मयि पश्यति ।",
+  hindi: "जो मुझे सबमें और सबको मुझमें देखता है।",
+  english: 'Who sees me in everyone and everyone in me by Lord Krishna'
+}
+];
+      
+    function generateShlok() {
+      const random = Math.floor(Math.random() * shloks.length);
+      const box = document.getElementById("shlok-box");
+      box.innerHTML = `
+        <p class="sanskrit">${shloks[random].sanskrit}</p>
+        <p class="hindi">${shloks[random].hindi}</p>
+        <p class="english">${shloks[random].english}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
